@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.getxiaomi.sample</groupId>
+        <artifactId>sample-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>module-b</artifactId>
+    <packaging>jar</packaging>
+
+    <description>
+        Seeds two issues:
+        - CONFLICT: jackson-databind directly declared (managed → 2.14.0) collides with
+          jackson-databind:2.13.0 brought transitively by jackson-dataformat-yaml:2.13.0.
+        - IMPLICIT: source code imports org.slf4j.* but slf4j-api is only pulled
+          transitively via logback-classic; no direct declaration in this module.
+    </description>
+
+    <dependencies>
+        <!-- jackson-databind picks up the managed 2.14.0 from parent. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+
+        <!-- ❌ CONFLICT seed: this artifact's transitive jackson-databind is 2.13.0,
+             but the directly declared jackson-databind:2.14.0 wins by nearest-wins. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-yaml</artifactId>
+            <version>2.13.0</version>
+        </dependency>
+
+        <!-- Brings slf4j-api transitively (depth=2). The source code below imports it
+             directly, but no <dependency> on slf4j-api is declared here. -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.2.13</version>
+        </dependency>
+    </dependencies>
+</project>

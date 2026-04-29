@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.getxiaomi.sample</groupId>
+        <artifactId>sample-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>module-a</artifactId>
+    <packaging>jar</packaging>
+
+    <description>
+        Seeds the OVERRIDE issue: explicitly pins fastjson to a version different from
+        the parent's dependencyManagement, breaking unified version management.
+    </description>
+
+    <dependencies>
+        <!-- ❌ OVERRIDE: parent pins fastjson to 1.2.83, but this module hardcodes 1.2.70. -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <version>1.2.70</version>
+        </dependency>
+
+        <!-- ✅ Compliant: lets parent's dependencyManagement provide the version. -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+        </dependency>
+    </dependencies>
+</project>

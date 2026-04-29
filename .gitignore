@@ -1,0 +1,21 @@
+# Build output
+target/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Local config / secrets
+config/agent.yml
+.env
+
+# Generated reports (sample is fine to keep but the runtime one is noise)
+sample-report.md
+dependency-report.md
+*-report.md
+
+# Logs
+*.log

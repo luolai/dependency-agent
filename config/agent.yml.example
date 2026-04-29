@@ -1,0 +1,37 @@
+# dependency-agent LLM 配置示例
+# 拷贝为 agent.yml 并按需修改
+
+# 支持: mimo | anthropic | openai | deepseek | ollama
+# 默认推荐 mimo（小米 MiMo 开放平台，OpenAI 兼容协议）
+provider: mimo
+
+# 模型 ID（取决于 provider）
+#   mimo:      mimo-pro / mimo-air / mimo-vl 等（参考 https://platform.xiaomimimo.com）
+#   anthropic: claude-sonnet-4-6 / claude-opus-4-7 / claude-haiku-4-5-20251001
+#   openai:    gpt-4o / gpt-4o-mini （或兼容协议下的任意 model 名）
+#   deepseek:  deepseek-chat / deepseek-reasoner
+#   ollama:    qwen2.5-coder:7b / llama3:8b 等本地拉取的模型
+model: mimo-pro
+
+# API key。支持 ${ENV_VAR} 形式从环境变量读取，避免明文写入
+# mimo:      在 https://platform.xiaomimimo.com 控制台申请
+# anthropic: ANTHROPIC_API_KEY
+# openai:    OPENAI_API_KEY
+# deepseek:  DEEPSEEK_API_KEY
+api_key: ${MIMO_API_KEY}
+
+# 可选：覆盖默认 endpoint
+#   mimo 默认:      https://api.xiaomimimo.com/v1
+#   anthropic 默认: https://api.anthropic.com
+#   openai 默认:    https://api.openai.com/v1
+#   ollama 默认:    http://localhost:11434
+# base_url: https://api.xiaomimimo.com/v1
+
+# 生成长度上限
+max_tokens: 4096
+
+# 温度（0.0 - 1.0），分析任务建议低温度以稳定输出
+temperature: 0.2
+
+# 请求超时（秒）
+timeout_seconds: 120
